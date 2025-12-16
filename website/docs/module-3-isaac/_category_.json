@@ -1,0 +1,8 @@
+{
+  "label": "Module 3: NVIDIA Isaac Sim/Isaac ROS/Nav2",
+  "position": 3,
+  "link": {
+    "type": "generated-index",
+    "description": "Learn about NVIDIA Isaac Sim for robotics simulation, Isaac ROS perception pipelines, and Nav2 navigation system."
+  }
+}

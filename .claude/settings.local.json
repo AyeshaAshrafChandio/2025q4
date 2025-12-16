@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python test_rag_functionality.py)",
+      "Bash(dir \"..\\website\\docs\")",
+      "Bash(npm run build)"
+    ]
+  }
+}

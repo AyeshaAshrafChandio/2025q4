@@ -1,0 +1,265 @@
+/**
+ * Any CSS included here will be global. The classic template
+ * bundles Infima by default. Infima is a CSS framework designed to
+ * work well for content-centric websites.
+ */
+
+/* You can override the default Infima variables here. */
+:root {
+  --ifm-color-primary: #2e8555;
+  --ifm-color-primary-dark: #29784c;
+  --ifm-color-primary-darker: #277148;
+  --ifm-color-primary-darkest: #205d3b;
+  --ifm-color-primary-light: #33925d;
+  --ifm-color-primary-lighter: #359962;
+  --ifm-color-primary-lightest: #3cad6e;
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+}
+
+/* For readability concerns, you should choose a lighter palette in dark mode. */
+[data-theme='dark'] {
+  --ifm-color-primary: #25c2a0;
+  --ifm-color-primary-dark: #21af90;
+  --ifm-color-primary-darker: #1fa588;
+  --ifm-color-primary-darkest: #1a8870;
+  --ifm-color-primary-light: #29d5b0;
+  --ifm-color-primary-lighter: #32d8b4;
+  --ifm-color-primary-lightest: #4fddbf;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
+
+/* Responsive design for mobile devices */
+@media (max-width: 768px) {
+  /* Adjust code font size for better readability on small screens */
+  :root {
+    --ifm-code-font-size: 85%;
+  }
+
+  /* Adjust heading sizes for mobile */
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+  }
+
+  /* Improve spacing for mobile */
+  .container {
+    padding: 0 1rem;
+  }
+
+  /* Adjust navbar items for mobile */
+  .navbar__item {
+    font-size: 0.9rem;
+  }
+
+  /* Make sure images fit well on mobile */
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Adjust Mermaid diagrams container for mobile */
+  .mermaid {
+    zoom: 0.8;
+    transform: scale(0.8);
+    transform-origin: 0 0;
+  }
+
+  /* Improve table readability on mobile */
+  .table-of-contents__link,
+  .table-of-contents__entry {
+    font-size: 0.9rem;
+  }
+
+  /* Adjust sidebar for mobile */
+  .sidebar {
+    font-size: 0.9rem;
+  }
+
+  /* Make sure buttons are touch-friendly */
+  .button {
+    padding: 0.75rem 1.25rem;
+    font-size: 1rem;
+  }
+}
+
+/* Additional mobile-specific adjustments */
+@media (max-width: 480px) {
+  :root {
+    --ifm-code-font-size: 80%;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  h2 {
+    font-size: 1.3rem;
+  }
+
+  h3 {
+    font-size: 1.1rem;
+  }
+
+  /* Reduce padding on very small screens */
+  .container {
+    padding: 0 0.5rem;
+  }
+
+  /* Adjust for touch targets */
+  .menu__link,
+  .pagination-nav__link {
+    padding: 0.75rem 1rem;
+  }
+}
+
+/* Enhance accessibility for screen readers and improve focus indicators */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Improve contrast for better accessibility */
+.docusaurus-highlight-code-line {
+  display: inline-block;
+  width: 100%;
+  padding: 0 0.5rem;
+  margin: 0 -0.5rem;
+  background-color: rgba(0, 0, 0, 0.1);
+  border-left: 3px solid var(--ifm-color-primary);
+}
+
+/* Accessibility improvements */
+/* Focus indicators for keyboard navigation */
+a:focus,
+button:focus,
+input:focus,
+select:focus,
+textarea:focus,
+[tabindex]:focus {
+  outline: 3px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --ifm-color-primary: #005fcc;
+    --ifm-color-primary-dark: #0047b3;
+    --ifm-color-primary-darker: #003d99;
+    --ifm-color-primary-darkest: #002e70;
+    --ifm-color-primary-light: #338cff;
+    --ifm-color-primary-lighter: #4da6ff;
+    --ifm-color-primary-lightest: #80c4ff;
+  }
+
+  .docusaurus-highlight-code-line {
+    background-color: rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* Screen reader only elements */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Better contrast for headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--ifm-heading-color);
+}
+
+/* Enhanced link accessibility */
+a {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 2px;
+}
+
+/* Skip to content for screen readers */
+.skip-to-content {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  padding: 8px;
+  background: var(--ifm-color-primary);
+  color: white;
+  z-index: 10000;
+  text-decoration: none;
+}
+
+.skip-to-content:focus {
+  top: 6px;
+}
+
+/* Better table accessibility */
+table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+th,
+td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--ifm-table-border-color);
+}
+
+/* Image accessibility */
+img[alt=""] {
+  border: 2px dashed var(--ifm-color-danger);
+}
+
+/* Improved color contrast for alerts and notices */
+.alert--primary {
+  --ifm-alert-background-color: var(--ifm-color-primary-lightest);
+  --ifm-alert-border-color: var(--ifm-color-primary);
+}
+
+.alert--secondary {
+  --ifm-alert-background-color: var(--ifm-color-secondary-lightest);
+  --ifm-alert-border-color: var(--ifm-color-secondary);
+}
+
+.alert--success {
+  --ifm-alert-background-color: var(--ifm-color-success-lightest);
+  --ifm-alert-border-color: var(--ifm-color-success);
+}
+
+.alert--info {
+  --ifm-alert-background-color: var(--ifm-color-info-lightest);
+  --ifm-alert-border-color: var(--ifm-color-info);
+}
+
+.alert--warning {
+  --ifm-alert-background-color: var(--ifm-color-warning-lightest);
+  --ifm-alert-border-color: var(--ifm-color-warning);
+}
+
+.alert--danger {
+  --ifm-alert-background-color: var(--ifm-color-danger-lightest);
+  --ifm-alert-border-color: var(--ifm-color-danger);
+}

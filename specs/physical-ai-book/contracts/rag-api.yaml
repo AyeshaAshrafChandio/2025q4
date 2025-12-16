@@ -1,0 +1,159 @@
+# RAG Chatbot API Contract
+
+## Base URL
+`http://localhost:8000` (development) or your deployed URL
+
+## Endpoints
+
+### 1. Ingest Book Content
+**POST** `/ingest`
+
+#### Description
+Ingests book content for RAG system to use in answering questions.
+
+#### Request
+```json
+{
+  "source_type": "book_chapter",
+  "source_id": "module-1-ros2-fundamentals",
+  "content": "Content of the chapter to be ingested...",
+  "metadata": {
+    "title": "ROS 2 Fundamentals",
+    "module": "module-1-ros2",
+    "author": "Physical AI Book Team"
+  }
+}
+```
+
+#### Response (200 OK)
+```json
+{
+  "status": "success",
+  "message": "Content ingested successfully",
+  "document_id": "doc_abc123",
+  "chunks_created": 5
+}
+```
+
+#### Error Response (400 Bad Request)
+```json
+{
+  "status": "error",
+  "message": "Invalid content format"
+}
+```
+
+### 2. Query the RAG System
+**POST** `/query`
+
+#### Description
+Ask questions to the RAG chatbot which will answer based on ingested book content.
+
+#### Request
+```json
+{
+  "question": "What are the main communication mechanisms in ROS 2?",
+  "session_id": "session_xyz789",
+  "max_sources": 3
+}
+```
+
+#### Response (200 OK)
+```json
+{
+  "answer": "ROS 2 uses several communication mechanisms including Nodes, Topics, and Services...",
+  "sources": [
+    {
+      "document_id": "doc_abc123",
+      "chapter": "ROS 2 Fundamentals",
+      "module": "module-1-ros2",
+      "relevance_score": 0.92
+    }
+  ],
+  "session_id": "session_xyz789"
+}
+```
+
+#### Error Response (404 Not Found)
+```json
+{
+  "status": "error",
+  "message": "No relevant content found in the book to answer this question"
+}
+```
+
+### 3. Start New Chat Session
+**POST** `/session`
+
+#### Description
+Creates a new chat session for maintaining conversation context.
+
+#### Request
+```json
+{
+  "user_id": "user_123"
+}
+```
+
+#### Response (200 OK)
+```json
+{
+  "session_id": "session_new456",
+  "created_at": "2025-12-12T10:00:00Z"
+}
+```
+
+### 4. Get Chat History
+**GET** `/session/{session_id}/history`
+
+#### Description
+Retrieves the conversation history for a specific session.
+
+#### Response (200 OK)
+```json
+{
+  "session_id": "session_new456",
+  "history": [
+    {
+      "role": "user",
+      "content": "What are ROS 2 communication mechanisms?",
+      "timestamp": "2025-12-12T10:01:00Z"
+    },
+    {
+      "role": "assistant",
+      "content": "ROS 2 uses several communication mechanisms including Nodes, Topics, and Services...",
+      "sources": ["doc_abc123"],
+      "timestamp": "2025-12-12T10:01:05Z"
+    }
+  ]
+}
+```
+
+### 5. Health Check
+**GET** `/health`
+
+#### Description
+Check the health status of the RAG system.
+
+#### Response (200 OK)
+```json
+{
+  "status": "healthy",
+  "timestamp": "2025-12-12T10:00:00Z",
+  "services": {
+    "qdrant": "connected",
+    "neon": "connected",
+    "openai": "connected"
+  }
+}
+```
+
+## Common Error Codes
+- `400`: Bad Request - Invalid input format
+- `401`: Unauthorized - Missing or invalid API key
+- `404`: Not Found - No relevant content found
+- `500`: Internal Server Error - System error
+
+## Headers
+- `Content-Type`: `application/json`
+- `Authorization`: `Bearer {API_KEY}` (where applicable)

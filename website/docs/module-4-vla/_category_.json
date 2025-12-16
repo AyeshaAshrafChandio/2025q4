@@ -1,0 +1,8 @@
+{
+  "label": "Module 4: VLA Systems (Whisper + LLM Planning)",
+  "position": 4,
+  "link": {
+    "type": "generated-index",
+    "description": "Learn about Vision-Language-Action systems combining speech recognition, large language models, and robotic action execution."
+  }
+}
